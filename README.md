@@ -38,6 +38,8 @@ If you don't want the Alt plugin, delete
 - Hold Alt while hovering a Japanese text to see the original English;
   release Alt to switch back. Counters like `0/10` are ignored when
   matching and stay visible
+- Only applies when the game language is set to Japanese; with any
+  other language selected, nothing changes
 - No game or server files are modified; patches are overlaid in memory
   once at server start, with nothing running per raid or per frame
 - No translation API at runtime: no key, no cost, no network
