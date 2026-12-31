@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
+    <RootNamespace>JapaneseTaskText</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    <!-- Keep in sync with ModMetadata.Version. -->
+    <Version>1.0.0</Version>
+    <AssemblyName>JapaneseTaskText</AssemblyName>
+    <OutputPath>bin\$(Configuration)\tsyo-JapaneseTaskText\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="5.0.0" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.0" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="global-ja.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="quests-ja.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="dialogue-ja.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="seasonbackport\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

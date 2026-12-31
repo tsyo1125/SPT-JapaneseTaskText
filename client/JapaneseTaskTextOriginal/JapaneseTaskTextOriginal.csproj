@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>JapaneseTaskTextOriginal</AssemblyName>
+    <Version>1.0.0</Version>
+    <SPTPath Condition="'$(SPTPath)'==''">C:\Games\SPT</SPTPath>
+    <NoWarn>CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(SPTPath)\BepInEx\core\*.dll" Private="false" />
+    <Reference Include="$(SPTPath)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+</Project>
