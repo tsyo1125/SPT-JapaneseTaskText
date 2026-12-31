@@ -16,7 +16,7 @@ namespace JapaneseTaskTextOriginal;
 // 目標・説明などの日本語文にカーソルを合わせて Alt を押している間、
 // その文だけ原文（英語）に差し替える。Alt を離すと戻る。
 // 対応表は originals.json（訳文 -> 原文）。公式訳済みの文も含む。
-[BepInPlugin("com.tsyo.japanesetasktext.original", "tsyo-JapaneseTaskTextOriginal", "1.0.0")]
+[BepInPlugin("com.tsyo.japanesetasktext", "tsyo-JapaneseTaskTextOriginal", "1.0.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
