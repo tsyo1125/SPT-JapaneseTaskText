@@ -11,7 +11,7 @@ SPT 5.0 では、ゲームを日本語にしていても多くのタスク文が
 ## 必要なもの
 
 - SPT 5.0.1（ゲーム言語は日本語に設定）
-- 任意: SeasonBackport、ManimalUntarControl。この2つの翻訳も
+- 任意: SeasonBackport、ManimalUntarControl　この2つの翻訳も
   同梱していて、入れていない環境では適用されないだけです
 
 ## 導入
