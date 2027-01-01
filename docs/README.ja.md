@@ -73,7 +73,8 @@ Alt プラグインが不要な場合は
 
 ## VirusTotal
 
-- v1.1.0: 未公開
+- v1.1.0 `JapaneseTaskText.dll`: [70製品中、検出0件](https://www.virustotal.com/gui/file/dc3eceb1a3ff285c1178e6136acfe31608b0393410a028ad657f7d6c4d281552)（2027-01-01にスキャン）
+- v1.1.0 `JapaneseTaskTextOriginal.dll`: [70製品中、検出0件](https://www.virustotal.com/gui/file/d416299d5ec190d58e572f463b0dcec73853683c729c5ab62b088eef43289867)（2027-01-01にスキャン）
 
 ## アンインストール
 
