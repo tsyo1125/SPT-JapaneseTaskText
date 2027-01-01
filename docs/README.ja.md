@@ -10,7 +10,7 @@ SPT 5.0 では、ゲームを日本語にしていても多くのタスク文が
 
 ## 必要なもの
 
-- SPT 5.0（ゲーム言語は日本語に設定）
+- SPT 5.0.1（ゲーム言語は日本語に設定）
 - 任意: SeasonBackport、ManimalUntarControl。この2つの翻訳も
   同梱していて、入れていない環境では適用されないだけです
 
@@ -20,15 +20,18 @@ SPT 5.0 では、ゲームを日本語にしていても多くのタスク文が
 2. Releases から zip をダウンロードする
 3. SPT フォルダ（`EscapeFromTarkov.exe` のある場所）に解凍する。
    サーバー側は `SPT_Runtime\user\mods\tsyo-JapaneseTaskText\`、
-   Alt プラグインは `BepInEx\plugins\tsyo-JapaneseTaskTextOriginal\`
+   Alt プラグインは `BepInEx\plugins\tsyo-JapaneseTaskText\`
    に入ります
 4. サーバーを起動する。ログに
    `[JapaneseTaskText] Japanese texts applied: ...` と出ます
 
 更新するときも同じ手順で、既存のファイルに上書きしてください。
+**1.0.0 から更新するときは、古いプラグインのフォルダ**
+`BepInEx\plugins\tsyo-JapaneseTaskTextOriginal\` **も消してください。**
+プラグインの場所が変わりました。
 
 Alt プラグインが不要な場合は
-`BepInEx\plugins\tsyo-JapaneseTaskTextOriginal\` を消してください。
+`BepInEx\plugins\tsyo-JapaneseTaskText\` を消してください。
 
 ## 機能
 
@@ -46,6 +49,10 @@ Alt プラグインが不要な場合は
 - 日本語文にカーソルを合わせて Alt を押している間、原文（英語）を
   表示します。離すと日本語に戻ります
 - `0/10` のようなカウンターは表示されたままです
+- 英語の原文は配布物に入っていません。サーバーMODが起動のたびに
+  あなたの SPT のデータから読み取り、訳文との対応表を自分のフォルダの
+  `originals.json` に保存し、プラグインがそれを読みます。そのため、
+  サーバーはゲームと同じ SPT フォルダにある必要があります
 
 ### 動作
 
@@ -58,16 +65,20 @@ Alt プラグインが不要な場合は
 
 - タスクアイテム名は公式の日本語ロケールの方式に合わせています
   （例: SAS disk → SASディスク）
-- 会話1件が現在のサーバーデータに当たらず、警告ログを出して
-  スキップされます。無害です
+- サーバーのデータに当たらない訳は、警告ログを出してスキップされます。
+  通常は会話1件で、SeasonBackport がない環境では増えます。無害です
 - アンインストールせずに翻訳を止めるには、
   `SPT_Runtime\user\mods\tsyo-JapaneseTaskText\config.json` の
   `Enabled` を `false` にしてサーバーを再起動してください
 
+## VirusTotal
+
+- v1.1.0: 未公開
+
 ## アンインストール
 
 `SPT_Runtime\user\mods\tsyo-JapaneseTaskText\` と
-`BepInEx\plugins\tsyo-JapaneseTaskTextOriginal\` を消してください。
+`BepInEx\plugins\tsyo-JapaneseTaskText\` を消してください。
 
 ## ソースからビルド
 
@@ -75,7 +86,7 @@ Alt プラグインが不要な場合は
 - サーバー: `dotnet build server/JapaneseTaskText/JapaneseTaskText.csproj -c Release`
 - クライアント: `client\JapaneseTaskTextOriginal\build.bat` を実行します。
   SPT フォルダを参照してビルドし、プラグインを
-  `BepInEx\plugins\tsyo-JapaneseTaskTextOriginal\` にコピーします。
+  `BepInEx\plugins\tsyo-JapaneseTaskText\` にコピーします。
   SPT フォルダの既定は `C:\Games\SPT` です。違う場所にある場合は、
   ファイル内の `SPT` の行を書き換えてください
 
@@ -98,4 +109,7 @@ Alt プラグインが不要な場合は
 
 ## ライセンス
 
-MIT License。[LICENSE](../LICENSE) を参照してください。
+- コード: MIT License（[LICENSE](../LICENSE)）
+- SeasonBackport 分の翻訳（`seasonbackport` フォルダ）:
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja)
+- その他の翻訳: [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) を参照

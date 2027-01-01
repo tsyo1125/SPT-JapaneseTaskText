@@ -3,15 +3,13 @@ using System.Text.Json;
 namespace JapaneseTaskText;
 
 /// <summary>
-/// Flat key-to-text patch files, overlaid onto the in-memory text tables.
-/// This is the whole runtime cost of the mod: one pass over the patch at
-/// server start, nothing afterwards.
+/// キーと訳文だけのパッチファイルを読み、メモリ上の文章の表に上書きする。
 /// </summary>
 public static class TextOverlay
 {
     /// <summary>
-    /// A missing file is an empty patch. A present but broken file throws,
-    /// and the caller reads all patches before applying any of them.
+    /// ファイルがなければ空のパッチとして扱う。あるのに壊れていれば例外を
+    /// 投げるので、呼び出し側は全部読んでから適用する。
     /// </summary>
     public static Dictionary<string, string> LoadPatch(string folder, string fileName)
     {
@@ -26,12 +24,25 @@ public static class TextOverlay
                ?? throw new InvalidDataException($"Patch file is empty: {path}");
     }
 
+    // バニラ、SeasonBackport、ManimalUntarControl の順に重ね、同じキーは後のものを使う。
+    public static Dictionary<string, string> LoadMergedPatch(string folder, string fileName)
+    {
+        var patch = LoadPatch(folder, fileName);
+        foreach (var layer in new[] { "seasonbackport", "manimaluntarcontrol" })
+        {
+            foreach (var (key, text) in LoadPatch(Path.Combine(folder, layer), fileName))
+            {
+                patch[key] = text;
+            }
+        }
+
+        return patch;
+    }
+
     /// <summary>
-    /// Writes the Japanese table of one language-keyed localization block
-    /// (a quest, a dialogue element). Only keys the block already owns in
-    /// English or Japanese are written, so a block never receives foreign
-    /// text, and the Japanese table is created only when something lands.
-    /// Returns how many patch entries were applied.
+    /// タスクや会話1つ分の日本語の表に書き込む。英語か日本語の表に元から
+    /// あるキーだけを書き、日本語の表は書くものがあるときだけ作る。
+    /// 適用した件数を返す。
     /// </summary>
     public static int OverlayOwned<TKey>(
         IDictionary<string, Dictionary<TKey, string>>? languages,

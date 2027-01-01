@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using BepInEx;
@@ -15,8 +14,9 @@ namespace JapaneseTaskTextOriginal;
 
 // 目標・説明などの日本語文にカーソルを合わせて Alt を押している間、
 // その文だけ原文（英語）に差し替える。Alt を離すと戻る。
-// 対応表は originals.json（訳文 -> 原文）。公式訳済みの文も含む。
-[BepInPlugin("com.tsyo.japanesetasktext", "tsyo-JapaneseTaskTextOriginal", "1.1.0")]
+// 対応表（訳文 -> 原文）は、サーバーMODが起動時に自分のフォルダへ書き出す
+// originals.json を読む。公式訳済みの文も含む。
+[BepInPlugin("com.tsyo.japanesetasktext", "tsyo-JapaneseTaskText", "1.1.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
@@ -25,18 +25,18 @@ public class Plugin : BasePlugin
     public override void Load()
     {
         Logger = base.Log;
-        var dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        var path = Path.Combine(dir ?? ".", "originals.json");
+        var path = Path.Combine(BepInEx.Paths.GameRootPath, "SPT_Runtime", "user", "mods",
+            "tsyo-JapaneseTaskText", "originals.json");
         try
         {
             var json = File.ReadAllText(path);
             Originals = JsonSerializer.Deserialize<Dictionary<string, string>>(json)
                         ?? new Dictionary<string, string>();
-            Logger.LogInfo($"[JapaneseTaskTextOriginal] {Originals.Count} original text(s) loaded.");
+            Logger.LogInfo($"{Originals.Count} original text(s) loaded.");
         }
         catch (Exception ex)
         {
-            Logger.LogError($"[JapaneseTaskTextOriginal] failed to load originals.json: {ex.Message}");
+            Logger.LogError($"failed to load originals.json: {ex.Message}");
         }
         AddComponent<Watcher>();
     }

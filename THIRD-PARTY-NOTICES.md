@@ -1,8 +1,24 @@
 # Third-party notices
 
-This mod includes Japanese translations of texts from the following
-mods. The translations are original work made for this mod; no code
-from these mods is included.
+## What is under which license
+
+| Part | License |
+| --- | --- |
+| Source code and build files | MIT License, see [LICENSE](LICENSE) |
+| `seasonbackport/*.json` | CC BY-NC-SA 4.0, see "SeasonBackport" |
+| `manimaluntarcontrol/*.json` | MIT License, see "ManimalUntarControl" |
+| `quests-ja.json`, `dialogue-ja.json`, `global-ja.json` | See "Game texts" |
+
+The translations were made for this mod, with the help of AI. No code from
+the mods below is included.
+
+## Game texts
+
+The translations outside the two mod folders are based on quest texts from
+Escape from Tarkov, by Battlestate Games. All rights to the original texts
+belong to their owner, and the MIT License of this repository does not
+cover them. The original English texts are not included. This mod is not
+affiliated with or endorsed by Battlestate Games.
 
 ## ManimalUntarControl
 
@@ -34,5 +50,17 @@ SOFTWARE.
 
 https://github.com/SP-Tushonka/SeasonBackport
 
-By the SPT team, licensed under CC BY-NC-SA 4.0:
-https://creativecommons.org/licenses/by-nc-sa/4.0/
+- Title: SPTushonka Season Backport
+- Author: SPT
+- License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  International (CC BY-NC-SA 4.0),
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Changes made: quest texts, dialogue, and seasonal modifier names and
+descriptions were translated into Japanese.
+
+These translations are licensed under the same license, CC BY-NC-SA 4.0.
+You may share and adapt them for non-commercial purposes if you give
+credit, indicate changes and use the same license. They are provided as is,
+without warranties. This mod is not affiliated with or endorsed by the SPT
+team.

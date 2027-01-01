@@ -16,7 +16,7 @@ public record ModMetadata : IModMetadata
     public string Author { get; init; } = "tsyo";
     public List<string>? Contributors { get; init; }
     public SemanticVersioning.Version Version { get; init; } = new("1.1.0");
-    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
+    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.1");
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; }
     public string? Url { get; init; }
@@ -36,22 +36,17 @@ public sealed class JapaneseTaskTextConfig
 }
 
 /// <summary>
-/// Japanese texts for quest, dialogue and quest-related global strings
-/// that SPT 5.0 still ships in English.
+/// SPT 5.0 で英語のまま残っているタスク文、会話、関連するグローバル文字列の日本語訳。
 ///
-/// The mechanism is deliberately boring: three flat key-to-text patch
-/// files (global-ja.json, quests-ja.json, dialogue-ja.json) are read
-/// once at server start and overlaid in memory. The global locale is
-/// patched through a lazy transformer, so it is not even loaded until
-/// the game asks for it. Nothing runs per raid, per frame or per
-/// request, and no game or server file is modified. Translation is
-/// packaged data, never a runtime API call: no key, no cost, no
-/// network, deterministic output.
+/// キーと訳文だけのパッチファイル3つ（global-ja.json、quests-ja.json、
+/// dialogue-ja.json）をサーバー起動時に一度だけ読み、メモリ上で上書きする。
+/// グローバルロケールは遅延トランスフォーマーで当てる。レイド中やフレーム
+/// ごとの処理はなく、ゲームやサーバーのファイルは変更しない。翻訳は同梱の
+/// データで、実行時の翻訳APIや通信は使わない。
 ///
-/// Based on the official SPT server-mod examples and the SPT 5.0
-/// porting notes on quest text. The shape of the overlay (flat patch
-/// files, lazy transformer, owned-key writes) follows the same
-/// approach as other locale patchers; no other mod's code is copied.
+/// 公式のサーバーMOD例と SPT 5.0 移植メモ（Quest text）を基にしている。
+/// 平坦なパッチファイル、遅延トランスフォーマー、所有キーだけに書く形は
+/// 他のロケールパッチャーと同じだが、コードは写していない。
 /// </summary>
 [Injectable(TypePriority = OnLoadOrder.PostLoad + 1000)]
 public class JapaneseTaskText(
@@ -68,7 +63,7 @@ public class JapaneseTaskText(
         }
         catch (Exception ex)
         {
-            // Never take the server down over a translation patch.
+            // 翻訳の失敗でサーバーを止めない。
             logger.Error($"[JapaneseTaskText] Failed, quest text left unchanged: {ex.Message}");
         }
 
@@ -87,11 +82,10 @@ public class JapaneseTaskText(
             return;
         }
 
-        // Read everything first, so a broken patch file never leaves a
-        // half-translated database behind.
-        var globalPatch = LoadMergedPatch(folder, "global-ja.json");
-        var questPatch = LoadMergedPatch(folder, "quests-ja.json");
-        var dialoguePatch = ToMongoIdPatch(LoadMergedPatch(folder, "dialogue-ja.json"));
+        // 壊れたパッチで途中まで訳された状態にならないよう、先に全部読む。
+        var globalPatch = TextOverlay.LoadMergedPatch(folder, "global-ja.json");
+        var questPatch = TextOverlay.LoadMergedPatch(folder, "quests-ja.json");
+        var dialoguePatch = ToMongoIdPatch(TextOverlay.LoadMergedPatch(folder, "dialogue-ja.json"));
 
         var questApplied = 0;
         foreach (var quest in templateTable.Quests.Values)
@@ -112,12 +106,11 @@ public class JapaneseTaskText(
             + $"{dialogueApplied} dialogue, {globalPatch.Count} global.");
         WarnWhenIncomplete("quest", questApplied, questPatch.Count);
         WarnWhenIncomplete("dialogue", dialogueApplied, dialoguePatch.Count);
-
     }
 
     /// <summary>
-    /// The global locale is lazy-loaded; a transformer patches it at the
-    /// moment SPT actually reads it, and on every later reload.
+    /// グローバルロケールは遅延読み込みなので、SPTが実際に読む時点と、
+    /// その後の再読み込みのたびにトランスフォーマーで当てる。
     /// </summary>
     private void RegisterGlobalPatch(IReadOnlyDictionary<string, string> patch)
     {
@@ -149,22 +142,6 @@ public class JapaneseTaskText(
                 $"[JapaneseTaskText] {expected - applied} {source} patch entr(ies) "
                 + "matched nothing in the current server data and were skipped.");
         }
-    }
-
-    // Vanilla first, then the SeasonBackport layer: later layers win
-    // on the same key.
-    private static Dictionary<string, string> LoadMergedPatch(string folder, string fileName)
-    {
-        var patch = TextOverlay.LoadPatch(folder, fileName);
-        foreach (var layer in new[] { "seasonbackport", "manimaluntarcontrol" })
-        {
-            foreach (var (key, text) in TextOverlay.LoadPatch(Path.Combine(folder, layer), fileName))
-            {
-                patch[key] = text;
-            }
-        }
-
-        return patch;
     }
 
     private static Dictionary<MongoId, string> ToMongoIdPatch(Dictionary<string, string> patch)
