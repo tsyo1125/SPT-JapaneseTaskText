@@ -15,7 +15,7 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "JapaneseTaskText";
     public string Author { get; init; } = "tsyo";
     public List<string>? Contributors { get; init; }
-    public SemanticVersioning.Version Version { get; init; } = new("1.0.0");
+    public SemanticVersioning.Version Version { get; init; } = new("1.1.0");
     public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; }
@@ -156,7 +156,7 @@ public class JapaneseTaskText(
     private static Dictionary<string, string> LoadMergedPatch(string folder, string fileName)
     {
         var patch = TextOverlay.LoadPatch(folder, fileName);
-        foreach (var layer in new[] { "seasonbackport" })
+        foreach (var layer in new[] { "seasonbackport", "manimaluntarcontrol" })
         {
             foreach (var (key, text) in TextOverlay.LoadPatch(Path.Combine(folder, layer), fileName))
             {

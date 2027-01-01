@@ -11,8 +11,8 @@ a Japanese text.
 ## Requirements
 
 - SPT 5.0
-- SeasonBackport is optional; its translations are included and simply
-  don't apply without it
+- SeasonBackport and ManimalUntarControl are optional; their
+  translations are included and simply don't apply without them
 
 ## Install
 
@@ -31,6 +31,9 @@ If you don't want the Alt plugin, delete
 
 - Translates the still-English quest texts into Japanese
   (about 2,500 texts, including the SeasonBackport additions)
+- Also covers the SeasonBackport seasonal modifier names and
+  descriptions, and the quests and modifiers added by
+  ManimalUntarControl
 - Quest titles stay in English, so you can search for them as-is
 - Proper nouns (map names, trader names, bosses, factions) stay in English
 - In equipment-specified objectives, the specified item names stay in
@@ -68,8 +71,11 @@ Delete `SPT_Runtime\user\mods\tsyo-JapaneseTaskText\` and
 
 - Includes translations for SeasonBackport by the SPT team
   (CC BY-NC-SA 4.0): https://github.com/SP-Tushonka/SeasonBackport
+- Includes translations for ManimalUntarControl by danauraborealis
+  (MIT): https://github.com/danauraborealis/ManimalUntarControl
 - Based on the official SPT server-mod examples and the SPT 5.0
-  porting notes. No other mod's code or translation data is included.
+  porting notes. The translations are original work made for this
+  mod; no other mod's code is included.
 
 ## AI disclosure
 

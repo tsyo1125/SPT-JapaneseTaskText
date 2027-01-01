@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <OutputType>Library</OutputType>
     <!-- Keep in sync with ModMetadata.Version. -->
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <AssemblyName>JapaneseTaskText</AssemblyName>
     <OutputPath>bin\$(Configuration)\tsyo-JapaneseTaskText\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -26,6 +26,7 @@
     <None Include="quests-ja.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="dialogue-ja.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="seasonbackport\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="manimaluntarcontrol\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

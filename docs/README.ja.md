@@ -10,8 +10,8 @@ SPT 5.0 で英語のまま残っているタスク文（ストーリーチャプ
 ## 必要なもの
 
 - SPT 5.0
-- SeasonBackport は任意です。その分の翻訳も同梱していて、
-  無い環境では単に当たりません
+- SeasonBackport と ManimalUntarControl は任意です。その分の翻訳も
+  同梱していて、無い環境では単に当たりません
 
 ## 導入
 
@@ -30,6 +30,8 @@ Alt プラグインが不要な場合は
 ## 機能
 
 - 英語のままのタスク文を日本語化（SeasonBackport 分含め約2,500件）
+- SeasonBackport のシーズンモディファイア名・説明と、
+  ManimalUntarControl が追加するタスク・モディファイアも日本語化
 - タスクのタイトルは英語のまま（英語で調べられるように）
 - 固有名詞（マップ名、トレーダー名、ボス名、勢力名）は英語のまま
 - 装備指定の目標文は、指定アイテム名だけ原文のまま
@@ -65,8 +67,10 @@ Alt プラグインが不要な場合は
 
 - SeasonBackport（SPT 開発、CC BY-NC-SA 4.0）向けの翻訳を含みます:
   https://github.com/SP-Tushonka/SeasonBackport
+- ManimalUntarControl（danauraborealis、MIT）向けの翻訳を含みます:
+  https://github.com/danauraborealis/ManimalUntarControl
 - 公式 SPT サーバーMOD例と SPT 5.0 移植メモを基にしています。
-  他の個人MODのコードや翻訳データは含みません。
+  翻訳はこのMODのために作ったもので、他のMODのコードは含みません。
 
 ## AI開示
 
